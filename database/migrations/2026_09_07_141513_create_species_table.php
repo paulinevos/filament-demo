@@ -1,0 +1,34 @@
+<?php
+
+use App\Support\Database\ZooMigration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends ZooMigration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('species', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('scientific_name')->unique();
+            $table->string('family');
+            $table->string('image')->nullable();
+            $table->string('conservation_status');
+            $table->string('diet');
+            $table->unsignedSmallInteger('average_lifespan_years');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('species');
+    }
+};
