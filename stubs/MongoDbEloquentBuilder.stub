@@ -1,0 +1,13 @@
+<?php
+
+namespace MongoDB\Laravel\Eloquent;
+
+/**
+ * laravel-mongodb declares the TModel template but not the @extends clause,
+ * so PHPStan loses the model type on every subclass. This stub restores it.
+ *
+ * @template TModel of \Illuminate\Database\Eloquent\Model
+ *
+ * @extends \Illuminate\Database\Eloquent\Builder<TModel>
+ */
+class Builder extends \Illuminate\Database\Eloquent\Builder {}
